@@ -1,0 +1,16 @@
+{
+  "short_name": "Madhu Pickle",
+  "name": "Madhu's Pickle ERP - Business Management System",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238B1E1E'/><text y='.9em' font-size='70' x='15'>🫙</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#FFF8EE",
+  "theme_color": "#8B1E1E",
+  "display": "standalone",
+  "orientation": "any"
+}

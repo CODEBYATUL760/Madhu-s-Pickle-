@@ -1,10 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Role } from '../types/index';
 
+export interface LoginResult {
+  success: boolean;
+  error?: string;
+}
+
 interface AuthContextType {
   user: User | null;
   role: Role;
-  login: (email: string, role?: Role) => Promise<boolean>;
+  login: (email: string, password?: string, targetRole?: Role) => Promise<LoginResult>;
   logout: () => void;
   switchRole: (newRole: Role) => void;
   hasPermission: (requiredRoles: Role[]) => boolean;
@@ -22,36 +27,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return null;
       }
     }
-    // Default Owner user
-    return {
-      id: 'usr-1',
-      name: 'Madhu Sudhan',
-      email: 'owner@madhuspickle.com',
-      role: 'Owner',
-      status: 'Active',
-      phone: '+91 98765 43210',
-    };
+    // Strict security requirement: default to null so login screen is shown
+    return null;
   });
 
   const role: Role = user?.role || 'Owner';
 
-  const login = async (email: string, targetRole?: Role): Promise<boolean> => {
+  // Inactivity auto-logout timer (30 minutes of no user interaction)
+  useEffect(() => {
+    if (!user) return;
+
+    let timeoutId: NodeJS.Timeout;
+    const INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 minutes
+
+    const resetTimer = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        console.log('Session expired due to inactivity.');
+        logout();
+      }, INACTIVITY_LIMIT);
+    };
+
+    const events = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
+    events.forEach((evt) => window.addEventListener(evt, resetTimer));
+    resetTimer();
+
+    return () => {
+      clearTimeout(timeoutId);
+      events.forEach((evt) => window.removeEventListener(evt, resetTimer));
+    };
+  }, [user]);
+
+  const login = async (email: string, password?: string, targetRole?: Role): Promise<LoginResult> => {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, role: targetRole }),
+        body: JSON.stringify({ email, password, role: targetRole }),
       });
       const data = await res.json();
-      if (data.user) {
+      if (data.success && data.user) {
         setUser(data.user);
         localStorage.setItem('madhu_erp_user', JSON.stringify(data.user));
-        return true;
+        return { success: true };
+      } else {
+        return { success: false, error: data.error || 'Invalid credentials' };
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error('Login error:', e);
+      return { success: false, error: 'Network error or server unavailable' };
     }
-    return false;
   };
 
   const logout = () => {
@@ -62,7 +87,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const switchRole = (newRole: Role) => {
     if (!user) return;
     const roleMap: Record<Role, { name: string; email: string }> = {
-      Owner: { name: 'Madhu Sudhan', email: 'owner@madhuspickle.com' },
+      Owner: { name: 'Preet Nema', email: 'owner@madhupickle.local' },
       Admin: { name: 'Rajesh Sharma', email: 'admin@madhuspickle.com' },
       Manager: { name: 'Suresh Kumar', email: 'manager@madhuspickle.com' },
       Accountant: { name: 'Priya Verma', email: 'accountant@madhuspickle.com' },

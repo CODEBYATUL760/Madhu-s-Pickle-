@@ -65,42 +65,42 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(({ isOpe
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-slate-950/70 gpu-layer animate-fast-fade"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-[#2B1B12]/60 gpu-layer animate-fast-fade"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col gpu-layer">
-        <div className="flex items-center px-4 py-3 border-b border-slate-200 dark:border-slate-800 gap-3">
-          <Search className="w-5 h-5 text-slate-400" />
+      <div className="w-full max-w-xl bg-[#FFFDF9] rounded-2xl shadow-brand-lg border border-[#E8D7C3] overflow-hidden flex flex-col gpu-layer">
+        <div className="flex items-center px-4 py-3 border-b border-[#E8D7C3] gap-3 bg-[#F7EDDC]/50">
+          <Search className="w-5 h-5 text-[#8B1E1E]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search Products, Orders, Dealers, Raw Materials... (Press ESC to exit)"
-            className="w-full bg-transparent border-none outline-none text-slate-900 dark:text-slate-100 placeholder-slate-400 text-sm font-medium"
+            placeholder="Search Mango Pickles, Spices, Orders, Dealers... (Press ESC)"
+            className="w-full bg-transparent border-none outline-none text-[#2B1B12] placeholder-[#2B1B12]/50 text-sm font-medium"
             autoFocus
           />
-          <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <button onClick={onClose} className="p-1 text-[#2B1B12]/60 hover:text-[#8B1E1E]">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2 divide-y divide-slate-100 dark:divide-slate-800 smooth-scroll">
+        <div className="max-h-80 overflow-y-auto p-2 divide-y divide-[#E8D7C3]/60 smooth-scroll text-[#2B1B12]">
           {query.trim() && results.length === 0 && (
-            <div className="p-8 text-center text-sm text-slate-500">No results found for "{query}"</div>
+            <div className="p-8 text-center text-sm text-[#2B1B12]/60">No results found for "{query}"</div>
           )}
 
           {!query.trim() && (
-            <div className="p-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Quick Navigation Shortcuts</div>
+            <div className="p-4 text-xs font-serif font-bold text-[#8B1E1E] uppercase tracking-wider">Quick ERP Navigation</div>
           )}
 
           {!query.trim() && [
-            { title: 'Create Daily Report', module: 'daily-report' },
-            { title: 'View Inventory & Stock', module: 'inventory' },
-            { title: 'Manufacturing Batches', module: 'manufacturing' },
-            { title: 'Sales Orders', module: 'orders' },
-            { title: 'System Analytics & GST Reports', module: 'reports' },
+            { title: 'Submit Daily Report', module: 'daily-report' },
+            { title: 'Finished Pickle Stock Inventory', module: 'inventory' },
+            { title: 'Batch Production & Curing', module: 'manufacturing' },
+            { title: 'Sales Orders & Invoices', module: 'orders' },
+            { title: 'Business P&L & GST Analytics', module: 'reports' },
           ].map((sc, i) => (
             <button
               key={i}
@@ -108,10 +108,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(({ isOpe
                 onNavigate(sc.module);
                 onClose();
               }}
-              className="w-full flex items-center justify-between p-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 rounded-lg text-left transition-colors"
+              className="w-full flex items-center justify-between p-3 hover:bg-[#FFF8EE] rounded-xl text-left transition-colors"
             >
-              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{sc.title}</span>
-              <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold">Jump to →</span>
+              <span className="text-sm font-medium text-[#2B1B12]">{sc.title}</span>
+              <span className="text-xs text-[#8B1E1E] font-serif font-bold">Jump to →</span>
             </button>
           ))}
 
@@ -124,17 +124,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(({ isOpe
                   onNavigate(res.module);
                   onClose();
                 }}
-                className="w-full flex items-center gap-3 p-3 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg text-left transition-colors"
+                className="w-full flex items-center gap-3 p-3 hover:bg-[#F7EDDC] rounded-xl text-left transition-colors"
               >
-                <div className="p-2 rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
-                  <Icon className="w-4 h-4" />
+                <div className="p-2 rounded-lg bg-[#8B1E1E] text-[#FFFDF9]">
+                  <Icon className="w-4 h-4 text-[#D97706]" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <div className="text-sm font-bold text-[#2B1B12] flex items-center gap-2">
                     <span>{res.title}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">{res.type}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#D97706]/15 text-[#B45309] font-serif font-bold">{res.type}</span>
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{res.subtitle}</div>
+                  <div className="text-xs text-[#2B1B12]/70">{res.subtitle}</div>
                 </div>
               </button>
             );

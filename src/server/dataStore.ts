@@ -54,8 +54,9 @@ const INITIAL_DATA: DatabaseSchema = {
   users: [
     {
       id: 'usr-1',
-      name: 'Madhu Sudhan',
-      email: 'owner@madhuspickle.com',
+      name: 'Preet Nema',
+      email: 'owner@madhupickle.local',
+      password: 'Owner@123456',
       role: 'Owner',
       status: 'Active',
       phone: '+91 98765 43210',
@@ -65,6 +66,7 @@ const INITIAL_DATA: DatabaseSchema = {
       id: 'usr-2',
       name: 'Rajesh Sharma',
       email: 'admin@madhuspickle.com',
+      password: 'admin123',
       role: 'Admin',
       status: 'Active',
       phone: '+91 98765 43211',
@@ -74,6 +76,7 @@ const INITIAL_DATA: DatabaseSchema = {
       id: 'usr-3',
       name: 'Suresh Kumar',
       email: 'manager@madhuspickle.com',
+      password: 'manager123',
       role: 'Manager',
       status: 'Active',
       phone: '+91 98765 43212',
@@ -83,6 +86,7 @@ const INITIAL_DATA: DatabaseSchema = {
       id: 'usr-4',
       name: 'Priya Verma',
       email: 'accountant@madhuspickle.com',
+      password: 'accountant123',
       role: 'Accountant',
       status: 'Active',
       phone: '+91 98765 43213',
@@ -92,6 +96,7 @@ const INITIAL_DATA: DatabaseSchema = {
       id: 'usr-5',
       name: 'Ramesh Babu',
       email: 'inventory@madhuspickle.com',
+      password: 'inventory123',
       role: 'Inventory Staff',
       status: 'Active',
       phone: '+91 98765 43214',
@@ -101,6 +106,7 @@ const INITIAL_DATA: DatabaseSchema = {
       id: 'usr-6',
       name: 'Koteswara Rao',
       email: 'production@madhuspickle.com',
+      password: 'production123',
       role: 'Production Staff',
       status: 'Active',
       phone: '+91 98765 43215',
@@ -878,16 +884,44 @@ class DataStore {
   }
 
   private loadData(): DatabaseSchema {
+    let parsed: DatabaseSchema | null = null;
     try {
       if (fs.existsSync(DATA_FILE)) {
         const fileContent = fs.readFileSync(DATA_FILE, 'utf-8');
-        return JSON.parse(fileContent);
+        parsed = JSON.parse(fileContent);
       }
     } catch (e) {
       console.warn('Could not read store file, re-initializing with seed data:', e);
     }
-    this.saveData(INITIAL_DATA);
-    return INITIAL_DATA;
+    if (!parsed) {
+      parsed = INITIAL_DATA;
+    }
+
+    // Ensure Owner account credentials requirement
+    if (parsed && Array.isArray(parsed.users)) {
+      let ownerUser = parsed.users.find((u) => u.role === 'Owner' || u.email === 'owner@madhupickle.local' || u.email === 'owner@madhuspickle.com');
+      if (ownerUser) {
+        ownerUser.name = 'Preet Nema';
+        ownerUser.email = 'owner@madhupickle.local';
+        ownerUser.password = 'Owner@123456';
+        ownerUser.role = 'Owner';
+        ownerUser.status = 'Active';
+      } else {
+        parsed.users.unshift({
+          id: `usr-${Date.now()}`,
+          name: 'Preet Nema',
+          email: 'owner@madhupickle.local',
+          password: 'Owner@123456',
+          role: 'Owner',
+          status: 'Active',
+          phone: '+91 98765 43210',
+          lastLogin: new Date().toISOString(),
+        });
+      }
+    }
+
+    this.saveData(parsed);
+    return parsed;
   }
 
   public saveData(dataToSave?: DatabaseSchema) {

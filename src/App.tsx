@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { LayoutDashboard, ShoppingBag, Boxes, BarChart3, Menu, ClipboardList } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { Sidebar } from './components/layout/Sidebar';
@@ -20,6 +21,7 @@ import { EmployeesModule } from './components/modules/EmployeesModule';
 import { DailyReportModule } from './components/modules/DailyReportModule';
 import { SettingsModule } from './components/modules/SettingsModule';
 import { AuditLogsModule } from './components/modules/AuditLogsModule';
+import { ReportsModule } from './components/modules/ReportsModule';
 
 const MainAppContent: React.FC = () => {
   const { user } = useAuth();
@@ -91,6 +93,8 @@ const MainAppContent: React.FC = () => {
         return <EmployeesModule />;
       case 'daily-report':
         return <DailyReportModule />;
+      case 'reports':
+        return <ReportsModule />;
       case 'settings':
         return <SettingsModule />;
       case 'audit-logs':
@@ -102,7 +106,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans flex">
+    <div className="min-h-screen bg-[#FFF8EE] text-[#2B1B12] font-sans flex relative">
       {/* Sidebar */}
       <Sidebar
         activeModule={activeModule}
@@ -120,8 +124,59 @@ const MainAppContent: React.FC = () => {
           darkMode={darkMode}
           setDarkMode={setDarkMode}
         />
-        <main className="flex-1 overflow-y-auto pb-12 smooth-scroll">{renderModule()}</main>
+        <main className="flex-1 overflow-y-auto pb-20 lg:pb-12 smooth-scroll">{renderModule()}</main>
       </div>
+
+      {/* Touch-Friendly Mobile Bottom Navigation Bar */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFDF9] border-t border-[#E8D7C3] flex justify-around items-center h-16 shadow-brand-lg px-1">
+        <button
+          onClick={() => handleNavigate('dashboard')}
+          className={`flex flex-col items-center justify-center w-full h-full text-[11px] font-serif font-bold transition-colors min-h-[44px] ${
+            activeModule === 'dashboard' ? 'text-[#8B1E1E]' : 'text-[#2B1B12]/60 hover:text-[#8B1E1E]'
+          }`}
+        >
+          <LayoutDashboard className="w-5 h-5 mb-0.5" />
+          <span>Home</span>
+        </button>
+
+        <button
+          onClick={() => handleNavigate('orders')}
+          className={`flex flex-col items-center justify-center w-full h-full text-[11px] font-serif font-bold transition-colors min-h-[44px] ${
+            activeModule === 'orders' ? 'text-[#8B1E1E]' : 'text-[#2B1B12]/60 hover:text-[#8B1E1E]'
+          }`}
+        >
+          <ShoppingBag className="w-5 h-5 mb-0.5" />
+          <span>Orders</span>
+        </button>
+
+        <button
+          onClick={() => handleNavigate('inventory')}
+          className={`flex flex-col items-center justify-center w-full h-full text-[11px] font-serif font-bold transition-colors min-h-[44px] ${
+            activeModule === 'inventory' ? 'text-[#8B1E1E]' : 'text-[#2B1B12]/60 hover:text-[#8B1E1E]'
+          }`}
+        >
+          <Boxes className="w-5 h-5 mb-0.5" />
+          <span>Stock</span>
+        </button>
+
+        <button
+          onClick={() => handleNavigate('reports')}
+          className={`flex flex-col items-center justify-center w-full h-full text-[11px] font-serif font-bold transition-colors min-h-[44px] ${
+            activeModule === 'reports' ? 'text-[#8B1E1E]' : 'text-[#2B1B12]/60 hover:text-[#8B1E1E]'
+          }`}
+        >
+          <BarChart3 className="w-5 h-5 mb-0.5" />
+          <span>Reports</span>
+        </button>
+
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="flex flex-col items-center justify-center w-full h-full text-[11px] font-serif font-bold text-[#2B1B12]/60 hover:text-[#8B1E1E] transition-colors min-h-[44px]"
+        >
+          <Menu className="w-5 h-5 mb-0.5" />
+          <span>Menu</span>
+        </button>
+      </nav>
 
       {/* Command Palette */}
       <CommandPalette

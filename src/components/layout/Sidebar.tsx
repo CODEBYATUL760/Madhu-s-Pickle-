@@ -147,20 +147,20 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
 
   const sidebarContent = (
     <aside
-      className={`relative flex flex-col h-full bg-slate-900 text-slate-300 border-r border-slate-800 transition-all duration-200 z-30 select-none ${
+      className={`relative flex flex-col h-full bg-[#23120C] text-[#F7EDDC] border-r border-[#3A1E14] transition-all duration-200 z-30 select-none ${
         isCollapsed ? 'w-20' : 'w-64'
       }`}
     >
       {/* Brand Logo Header */}
-      <div className="flex items-center justify-between h-16 px-4 border-b border-slate-800 bg-slate-950/60 shrink-0">
+      <div className="flex items-center justify-between h-16 px-4 border-b border-[#3A1E14] bg-[#1A0B06] shrink-0">
         <div className="flex items-center gap-3 overflow-hidden">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-bold text-white shadow-md shrink-0">
-            MP
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B1E1E] to-[#D97706] flex items-center justify-center font-serif font-bold text-white shadow-md shrink-0 border border-[#D97706]/30">
+            🫙
           </div>
           {!isCollapsed && (
             <div className="flex flex-col truncate">
-              <span className="font-bold text-base text-white tracking-tight leading-tight">Madhu's Pickle</span>
-              <span className="text-[11px] text-amber-400 font-semibold uppercase tracking-wider">Enterprise ERP</span>
+              <span className="font-serif font-bold text-base text-[#FFFDF9] tracking-tight leading-tight">Madhu's Pickles</span>
+              <span className="text-[11px] text-[#D97706] font-semibold uppercase tracking-wider">Traditional ERP</span>
             </div>
           )}
         </div>
@@ -168,7 +168,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         <div className="flex items-center gap-1">
           <button
             onClick={toggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+            className="hidden lg:flex p-1.5 rounded-lg bg-[#3A1E14] text-[#F7EDDC]/70 hover:text-white hover:bg-[#8B1E1E] transition-colors"
             title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
             {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -176,7 +176,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
           {onClose && (
             <button
               onClick={onClose}
-              className="lg:hidden p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+              className="lg:hidden p-1.5 rounded-lg bg-[#3A1E14] text-[#F7EDDC]/70 hover:text-white hover:bg-[#8B1E1E] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -186,15 +186,15 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
 
       {/* User Info Bar */}
       {!isCollapsed && (
-        <div className="px-4 py-3 bg-slate-800/40 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+        <div className="px-4 py-3 bg-[#1A0B06]/60 border-b border-[#3A1E14] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-slate-700 text-amber-400 flex items-center justify-center font-bold text-xs shrink-0 border border-slate-600">
+            <div className="w-8 h-8 rounded-full bg-[#8B1E1E] text-[#FFFDF9] flex items-center justify-center font-serif font-bold text-xs shrink-0 border border-[#D97706]/40">
               {user?.name?.charAt(0) || 'M'}
             </div>
             <div className="truncate">
-              <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
-              <div className="flex items-center gap-1 text-[10px] text-amber-400 font-medium">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <p className="text-xs font-semibold text-[#FFFDF9] truncate">{user?.name}</p>
+              <div className="flex items-center gap-1 text-[10px] text-[#D97706] font-medium">
+                <ShieldCheck className="w-3 h-3 text-[#A3E635]" />
                 <span>{role}</span>
               </div>
             </div>
@@ -203,7 +203,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
       )}
 
       {/* Navigation List */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 smooth-scroll">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 smooth-scroll">
         {navGroups.map((group, idx) => {
           const filteredItems = group.items.filter((item) => !item.roles || item.roles.includes(role));
           if (filteredItems.length === 0) return null;
@@ -211,7 +211,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
           return (
             <div key={idx} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#D97706]/80 font-serif">
                   {group.groupName}
                 </div>
               )}
@@ -224,25 +224,25 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                   <button
                     key={item.id}
                     onClick={() => handleSelect(item.id)}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 group relative ${
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition-colors duration-150 group relative ${
                       isActive
-                        ? 'bg-amber-500 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                        ? 'bg-gradient-to-r from-[#8B1E1E] to-[#A32626] text-[#FFFDF9] font-semibold border-l-4 border-[#D97706] shadow-xs'
+                        : 'text-[#F7EDDC]/80 hover:text-white hover:bg-[#3A1E14]/80'
                     }`}
                     title={isCollapsed ? item.label : undefined}
                   >
-                    <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-amber-400'}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#D97706]' : 'text-[#D97706]/60 group-hover:text-[#D97706]'}`} />
 
                     {!isCollapsed && <span className="truncate flex-1 text-left">{item.label}</span>}
 
                     {!isCollapsed && item.badge && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                      <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-[#D97706]/20 text-[#D97706] border border-[#D97706]/40">
                         {item.badge}
                       </span>
                     )}
 
                     {isCollapsed && (
-                      <div className="absolute left-full ml-2 px-2.5 py-1 bg-slate-950 text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none z-50 transition-opacity">
+                      <div className="absolute left-full ml-2 px-2.5 py-1 bg-[#1A0B06] text-white text-xs font-semibold rounded-md shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none z-50 transition-opacity border border-[#3A1E14]">
                         {item.label}
                       </div>
                     )}
@@ -255,8 +255,8 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
       </div>
 
       {!isCollapsed && (
-        <div className="p-3 border-t border-slate-800 text-[11px] text-slate-500 text-center bg-slate-950/40 shrink-0">
-          <span>Madhu's ERP v2.5.0 • Licensed Enterprise</span>
+        <div className="p-3 border-t border-[#3A1E14] text-[11px] text-[#D97706]/70 text-center bg-[#1A0B06] shrink-0 font-serif">
+          <span>Madhu's Pickles • Craft & Heritage ERP</span>
         </div>
       )}
     </aside>

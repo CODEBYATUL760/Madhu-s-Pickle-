@@ -1,17 +1,29 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-body);
   }
 
   body {
     overflow-x: hidden;
     overscroll-behavior-y: none;
+    background-color: #FFF8EE;
+    color: #2B1B12;
+  }
+
+  h1, h2, h3, h4, .font-serif-heading {
+    font-family: var(--font-heading);
   }
 
   /* GPU composition optimization */
@@ -21,13 +33,13 @@
     backface-visibility: hidden;
   }
 
-  /* Reduce blur weight for high GPU performance on low-end mobile devices */
+  /* Reduce blur weight for high GPU performance */
   .backdrop-blur-2xl,
   .backdrop-blur-xl,
   .backdrop-blur-lg,
   .backdrop-blur-md {
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
   }
 
   /* Content visibility for long lists & tables */
@@ -36,11 +48,41 @@
     contain-intrinsic-size: 1px 50px;
   }
 
-  /* Optimize scrolling performance */
+  /* Smooth scrolling container */
   .smooth-scroll {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* Custom utility classes for brand colors */
+.bg-cream-50 { background-color: #FFFDF9; }
+.bg-cream-100 { background-color: #FFF8EE; }
+.bg-cream-200 { background-color: #F7EDDC; }
+.bg-maroon-900 { background-color: #5C1212; }
+.bg-maroon-800 { background-color: #8B1E1E; }
+.bg-maroon-700 { background-color: #A32626; }
+.text-maroon-800 { color: #8B1E1E; }
+.text-maroon-900 { color: #5C1212; }
+.border-maroon-800 { border-color: #8B1E1E; }
+
+.bg-mustard-500 { background-color: #D97706; }
+.bg-mustard-600 { background-color: #B45309; }
+.text-mustard-700 { color: #B45309; }
+
+.bg-olive-700 { background-color: #556B2F; }
+.bg-olive-800 { background-color: #435425; }
+.text-olive-800 { color: #435425; }
+
+.text-darkbrown { color: #2B1B12; }
+
+/* Subtle elevation shadow */
+.shadow-brand {
+  box-shadow: 0 4px 20px -2px rgba(43, 27, 18, 0.06), 0 2px 6px -1px rgba(43, 27, 18, 0.04);
+}
+
+.shadow-brand-lg {
+  box-shadow: 0 10px 30px -5px rgba(139, 30, 30, 0.08), 0 4px 12px -2px rgba(43, 27, 18, 0.05);
 }
 
 /* Fast hardware accelerated keyframes */
@@ -59,4 +101,5 @@
   animation: fastFadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
+
 
