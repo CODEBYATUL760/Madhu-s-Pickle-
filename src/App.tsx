@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { LayoutDashboard, ShoppingBag, Boxes, BarChart3, Menu, ClipboardList } from 'lucide-react';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { LayoutDashboard, ShoppingBag, Boxes, BarChart3, Menu } from 'lucide-react';
 import { ToastProvider } from './context/ToastContext';
 import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { CommandPalette } from './components/common/CommandPalette';
-import { AuthModule } from './components/modules/AuthModule';
 import { DashboardModule } from './components/modules/DashboardModule';
 import { ProductsModule } from './components/modules/ProductsModule';
 import { CategoriesModule } from './components/modules/CategoriesModule';
@@ -24,7 +22,6 @@ import { AuditLogsModule } from './components/modules/AuditLogsModule';
 import { ReportsModule } from './components/modules/ReportsModule';
 
 const MainAppContent: React.FC = () => {
-  const { user } = useAuth();
   const [activeModule, setActiveModule] = useState<string>('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [cmdPaletteOpen, setCmdPaletteOpen] = useState(false);
@@ -59,10 +56,6 @@ const MainAppContent: React.FC = () => {
     setActiveModule(m);
     setSidebarOpen(false);
   }, []);
-
-  if (!user) {
-    return <AuthModule />;
-  }
 
   const renderModule = () => {
     switch (activeModule) {
@@ -190,11 +183,9 @@ const MainAppContent: React.FC = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <MainAppContent />
-      </ToastProvider>
-    </AuthProvider>
+    <ToastProvider>
+      <MainAppContent />
+    </ToastProvider>
   );
 }
 

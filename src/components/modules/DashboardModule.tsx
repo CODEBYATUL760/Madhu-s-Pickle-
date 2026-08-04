@@ -24,7 +24,6 @@ import {
   Cell,
 } from 'recharts';
 import { Badge } from '../common/Badge';
-import { useAuth } from '../../context/AuthContext';
 
 interface DashboardModuleProps {
   onNavigateModule?: (module: string) => void;
@@ -47,7 +46,6 @@ const categoryData = [
 ];
 
 export const DashboardModule: React.FC<DashboardModuleProps> = React.memo(({ onNavigateModule, onNavigate }) => {
-  const { role } = useAuth();
   const [summary, setSummary] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [aiInsight, setAiInsight] = useState<string>('');
@@ -113,9 +111,6 @@ export const DashboardModule: React.FC<DashboardModuleProps> = React.memo(({ onN
       {/* Welcome Banner & Quick Action Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-r from-[#5C1212] via-[#8B1E1E] to-[#A32626] p-6 md:p-8 rounded-2xl text-[#FFFDF9] shadow-brand-lg border border-[#D97706]/30 relative overflow-hidden">
         <div className="relative z-10">
-          <div className="flex items-center gap-2 text-[#D97706] text-xs font-bold uppercase tracking-wider mb-2 font-serif">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#D97706]/20 border border-[#D97706]/40">Role View: {role}</span>
-          </div>
           <h1 className="text-2xl md:text-3xl font-serif font-bold tracking-tight text-[#FFFDF9]">
             Madhu's Pickles Command Center
           </h1>

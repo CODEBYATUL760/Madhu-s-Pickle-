@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { ClipboardList, Plus, Sparkles, Image, FileText, CheckCircle2, History } from 'lucide-react';
 import { DailyReport } from '../../types/index';
-import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Modal } from '../common/Modal';
 import { ExportButton } from '../common/ExportButton';
 
 export const DailyReportModule: React.FC = () => {
-  const { user, role } = useAuth();
   const { showToast } = useToast();
   const [reports, setReports] = useState<DailyReport[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -57,8 +55,8 @@ export const DailyReportModule: React.FC = () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...formData,
-        submittedBy: user?.name || 'User',
-        userRole: role,
+        submittedBy: 'Madhu Pickles Staff',
+        userRole: 'Owner',
       }),
     });
 

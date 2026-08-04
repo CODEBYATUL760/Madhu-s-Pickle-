@@ -24,11 +24,8 @@ import {
   ClipboardList,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
   X,
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { Role } from '../../types/index';
 
 interface SidebarProps {
   activeModule: string;
@@ -45,7 +42,6 @@ interface NavItem {
   label: string;
   icon: any;
   badge?: string;
-  roles?: Role[];
 }
 
 interface NavGroup {
@@ -62,7 +58,6 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
   isCollapsed: controlledIsCollapsed,
   setIsCollapsed: controlledSetIsCollapsed,
 }) => {
-  const { user, role } = useAuth();
   const [internalCollapsed, setInternalCollapsed] = useState(false);
 
   const isCollapsed = controlledIsCollapsed !== undefined ? controlledIsCollapsed : internalCollapsed;
@@ -133,14 +128,14 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
       items: [
         { id: 'reports', label: 'Reports & Business P&L', icon: BarChart3 },
         { id: 'calendar', label: 'Calendar & Tasks', icon: Calendar },
-        { id: 'backup', label: 'Backup & Restore', icon: HardDriveDownload, roles: ['Owner', 'Admin'] },
+        { id: 'backup', label: 'Backup & Restore', icon: HardDriveDownload },
       ],
     },
     {
       groupName: 'System Administration',
       items: [
-        { id: 'audit-logs', label: 'Audit Activity Logs', icon: History, roles: ['Owner', 'Admin', 'Manager'] },
-        { id: 'settings', label: 'System Settings', icon: Settings, roles: ['Owner', 'Admin'] },
+        { id: 'audit-logs', label: 'Audit Activity Logs', icon: History },
+        { id: 'settings', label: 'System Settings', icon: Settings },
       ],
     },
   ];
@@ -184,30 +179,9 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
         </div>
       </div>
 
-      {/* User Info Bar */}
-      {!isCollapsed && (
-        <div className="px-4 py-3 bg-[#1A0B06]/60 border-b border-[#3A1E14] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-[#8B1E1E] text-[#FFFDF9] flex items-center justify-center font-serif font-bold text-xs shrink-0 border border-[#D97706]/40">
-              {user?.name?.charAt(0) || 'M'}
-            </div>
-            <div className="truncate">
-              <p className="text-xs font-semibold text-[#FFFDF9] truncate">{user?.name}</p>
-              <div className="flex items-center gap-1 text-[10px] text-[#D97706] font-medium">
-                <ShieldCheck className="w-3 h-3 text-[#A3E635]" />
-                <span>{role}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Navigation List */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 smooth-scroll">
         {navGroups.map((group, idx) => {
-          const filteredItems = group.items.filter((item) => !item.roles || item.roles.includes(role));
-          if (filteredItems.length === 0) return null;
-
           return (
             <div key={idx} className="space-y-1">
               {!isCollapsed && (
@@ -216,7 +190,7 @@ export const Sidebar: React.FC<SidebarProps> = React.memo(({
                 </div>
               )}
 
-              {filteredItems.map((item) => {
+              {group.items.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeModule === item.id;
 
