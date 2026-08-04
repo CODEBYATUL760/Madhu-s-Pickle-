@@ -60,7 +60,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password?: string, targetRole?: Role): Promise<LoginResult> => {
     try {
-      const res = await fetch('/api/auth/login', {
+      const baseUrl = ((import.meta as any).env?.VITE_API_URL as string) || '';
+      const res = await fetch(`${baseUrl}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, role: targetRole }),
